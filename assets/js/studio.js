@@ -5,9 +5,9 @@
 const CONFIG = {
   whatsapp: "",                 // numéro international sans + ni espaces, ex. "22900000000". Vide : envoi par e-mail.
   email: "contact@adsolutions.bj",
-  accent: "#F26B1D",            // couleur d'accent du site (une des 12 de la palette)
+  accent: "#2160E8",            // couleur d'accent du site (une des 12 de la palette)
   style: "studio",              // "studio" ou "ktui"
-  accentPicker: true,            // réglage provisoire pour essayer les couleurs : mettre false avant la mise en ligne
+  accentPicker: false,           // réglage provisoire pour essayer les couleurs : mettre false avant la mise en ligne
 };
 
 const $ = (s, r = document) => r.querySelector(s);
