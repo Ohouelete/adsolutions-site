@@ -310,3 +310,9 @@ Le bloc 3 / 1 / 24 h / 8 a été supprimé, parce qu'il répétait ce que le sit
 - « Vous faites quoi ? » : les activités sont rangées sur deux colonnes au lieu d'une bande à faire glisser. Le texte des boutons passe à la ligne au lieu d'être coupé.
 - En-tête des pages : le titre vient d'abord, l'illustration ensuite.
 - Titres ajustés à la largeur de l'écran. Les étiquettes flottantes de l'équipe sont masquées. L'étiquette de la recherche Google est repositionnée.
+
+## Noir absolu et brouillard
+
+- Toutes les sections sombres sont en noir absolu (#000), y compris le menu, l'écran d'ouverture et la barre du navigateur (theme-color).
+- Le brouillard (`body::before`) est fait de nappes de lumière à la couleur d'accent qui dérivent lentement. Il n'apparaît que sur les sections sombres.
+- La palette de couleurs est en ligne (`accentPicker: true`).
