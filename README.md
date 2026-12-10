@@ -317,3 +317,4 @@ Le bloc 3 / 1 / 24 h / 8 a été supprimé, parce qu'il répétait ce que le sit
 - Le brouillard (`body::before`) est fait de nappes de lumière à la couleur d'accent qui dérivent lentement. Il n'apparaît que sur les sections sombres.
 - La palette de couleurs est en ligne (`accentPicker: true`).
 - Couleur retenue : Indigo #4B45D6. La palette est masquée (`accentPicker: false`).
+- Le header prend un fond flouté dès qu'on défile (classe `.solid`), pour que les textes ne se mélangent plus dessous.

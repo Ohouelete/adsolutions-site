@@ -219,6 +219,7 @@ function update() {
   themeFx(y);
   const max = document.documentElement.scrollHeight - VH;
   prog.style.setProperty("--sp", max > 0 ? (y / max).toFixed(4) : 0);
+  topEl.classList.toggle("solid", y > 12);
   if (!menuOpen) topEl.classList.toggle("hide", y > 300 && y > lastY + 2);
   if (y < lastY - 2) topEl.classList.remove("hide");
   lastY = y;
