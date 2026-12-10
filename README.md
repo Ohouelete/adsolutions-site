@@ -316,3 +316,4 @@ Le bloc 3 / 1 / 24 h / 8 a été supprimé, parce qu'il répétait ce que le sit
 - Toutes les sections sombres sont en noir absolu (#000), y compris le menu, l'écran d'ouverture et la barre du navigateur (theme-color).
 - Le brouillard (`body::before`) est fait de nappes de lumière à la couleur d'accent qui dérivent lentement. Il n'apparaît que sur les sections sombres.
 - La palette de couleurs est en ligne (`accentPicker: true`).
+- Couleur retenue : Bleu #2160E8. La palette est masquée (`accentPicker: false`).
