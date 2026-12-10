@@ -318,3 +318,4 @@ Le bloc 3 / 1 / 24 h / 8 a été supprimé, parce qu'il répétait ce que le sit
 - La palette de couleurs est en ligne (`accentPicker: true`).
 - Couleur retenue : Indigo #4B45D6. La palette est masquée (`accentPicker: false`).
 - Le header prend un fond flouté dès qu'on défile (classe `.solid`), pour que les textes ne se mélangent plus dessous.
+- Fluidité : la galerie ne mesure plus rien pendant le défilement (positions en cache), la vitesse de défilement n'est posée que sur les bandeaux et la galerie, le curseur ne s'écrit plus quand la souris est immobile, le brouillard n'a plus de flou (les dégradés sont déjà doux), et les animations en boucle se mettent en pause hors de l'écran (classe `.off`).

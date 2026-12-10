@@ -143,6 +143,7 @@ function measure() {
   heroKey.style.setProperty("--kdy", (s.top + s.height * 0.42 - (k.top + k.height / 2)).toFixed(0) + "px");
   }
   if ($(".contact")) $(".contact").style.setProperty("--max", (Math.hypot(innerWidth, VH) / 140 + 1).toFixed(2));
+  measureTrack();
   last = -1;
 }
 
@@ -159,14 +160,25 @@ function stackFx(p) {
   });
 }
 const track = $(".track"), works = $$(".work"), wn = $("[data-wn]");
+// galerie : tout est mesuré une fois (measure), plus aucune lecture de mise en page pendant le défilement
+let trackDist = 0, trackTx = 0, workC = [], workBase = 0, wnCur = "";
+function measureTrack() {
+  if (!track) return;
+  trackDist = Math.max(0, track.scrollWidth - innerWidth);
+  const tr = track.getBoundingClientRect();
+  workC = works.map((w) => { const r = w.getBoundingClientRect(); return r.left - tr.left + r.width / 2; });
+  workBase = tr.left - trackTx;
+}
 function hFx(p) {
-  if (!track) return; const dist = Math.max(0, track.scrollWidth - innerWidth);
-  track.style.setProperty("--tx", (-clamp((p - 0.04) / 0.92) * dist).toFixed(1) + "px");
+  if (!track) return;
+  trackTx = -clamp((p - 0.04) / 0.92) * trackDist;
+  track.style.setProperty("--tx", trackTx.toFixed(1) + "px");
+  worksParallax();
 }
 function worksParallax() {
-  if (!wn) return; let best = 0, bd = 1e9;
-  works.forEach((w, i) => { const r = w.getBoundingClientRect(); const c = r.left + r.width / 2 - innerWidth / 2; w.style.setProperty("--o", (c / innerWidth).toFixed(3)); if (i < 3 && Math.abs(c) < bd) { bd = Math.abs(c); best = i; } });
-  wn.textContent = String(best + 1);
+  if (!workC.length) return; let best = 0, bd = 1e9;
+  works.forEach((w, i) => { const c = workBase + trackTx + workC[i] - innerWidth / 2; w.style.setProperty("--o", (c / innerWidth).toFixed(3)); if (i < 3 && Math.abs(c) < bd) { bd = Math.abs(c); best = i; } });
+  const n = String(best + 1); if (wn && n !== wnCur) { wnCur = n; wn.textContent = n; }
 }
 const steps = $$(".steps li"), stL = $("[data-step-l]"), term = $(".term");
 let curStep = -1;
@@ -215,7 +227,6 @@ function update() {
     else if ("hscroll" in pn.el.dataset) hFx(p);
     else if ("method" in pn.el.dataset) methodFx(p);
   }
-  worksParallax();
   themeFx(y);
   const max = document.documentElement.scrollHeight - VH;
   prog.style.setProperty("--sp", max > 0 ? (y / max).toFixed(4) : 0);
@@ -388,6 +399,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(pr
 const curEl = $(".cur"), curL = $(".cur-l"), glow = $(".glow");
 const M = { x: innerWidth / 2, y: innerHeight / 2, cx: innerWidth / 2, cy: innerHeight / 2, gx: innerWidth / 2, gy: innerHeight / 2, s: 1, ts: 1, on: false };
 let vel = 0, velOut = 0;
+const velEls = $$(".b1, .b2, .track, .floaters");   // la vitesse n'est posée que là où elle sert
 if (FINE && !RM) {
   root.classList.add("has-cur");
   addEventListener("pointermove", (e) => {
@@ -404,15 +416,18 @@ if (FINE && !RM) {
 }
 function frame() {
   if (FINE && !RM) {
-    M.cx += (M.x - M.cx) * 0.24; M.cy += (M.y - M.cy) * 0.24;
-    M.gx += (M.x - M.gx) * 0.07; M.gy += (M.y - M.gy) * 0.07;
-    curEl.style.transform = `translate3d(${M.cx.toFixed(1)}px, ${M.cy.toFixed(1)}px, 0)`;
-    glow.style.transform = `translate3d(${M.gx.toFixed(1)}px, ${M.gy.toFixed(1)}px, 0)`;
+    // souris immobile : on n'écrit plus rien
+    if (Math.abs(M.x - M.gx) + Math.abs(M.y - M.gy) + Math.abs(M.x - M.cx) + Math.abs(M.y - M.cy) > 0.4) {
+      M.cx += (M.x - M.cx) * 0.24; M.cy += (M.y - M.cy) * 0.24;
+      M.gx += (M.x - M.gx) * 0.07; M.gy += (M.y - M.gy) * 0.07;
+      curEl.style.transform = `translate3d(${M.cx.toFixed(1)}px, ${M.cy.toFixed(1)}px, 0)`;
+      glow.style.transform = `translate3d(${M.gx.toFixed(1)}px, ${M.gy.toFixed(1)}px, 0)`;
+    }
   }
   // vitesse du défilement : les bandeaux et la galerie se penchent quand on va vite
   if (lenis && !RM) {
     vel += (clamp((lenis.velocity || 0) / 45, -1, 1) - vel) * 0.12;
-    if (Math.abs(vel - velOut) > 0.002) { velOut = vel; root.style.setProperty("--vel", vel.toFixed(3)); }
+    if (Math.abs(vel - velOut) > 0.002) { velOut = vel; const vs = vel.toFixed(3); for (const el of velEls) el.style.setProperty("--vel", vs); }
   }
 }
 
@@ -865,3 +880,9 @@ $$(".scard header").forEach((h) => { const n = $(".n", h); if (n) h.insertAdjace
   ph.addEventListener("pointermove", (e) => { art.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3)); art.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3)); });
   ph.addEventListener("pointerleave", () => { art.style.setProperty("--mx", 0); art.style.setProperty("--my", 0); });
 })();
+
+/* ---------- Économie : les animations en boucle s'arrêtent hors de l'écran ---------- */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "150px 0px" });
+  $$("main > section, .foot").forEach((el) => io.observe(el));
+}
