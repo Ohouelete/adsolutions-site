@@ -122,7 +122,7 @@ const goTo = (el) => { if (!el) return; lenis ? lenis.scrollTo(el, { duration: 1
 /* ---------- Mesures (mises en cache, refaites si la page change) ---------- */
 const views = [], pins = [], themes = [];
 const heroKey = $(".key-float"), heroWrap = $(".key-wrap");
-let VH = innerHeight;
+let VH = innerHeight, docH = 0;
 function measure() {
   VH = innerHeight;
   const y = scrollY;
@@ -144,6 +144,7 @@ function measure() {
   }
   if ($(".contact")) $(".contact").style.setProperty("--max", (Math.hypot(innerWidth, VH) / 140 + 1).toFixed(2));
   measureTrack();
+  docH = document.documentElement.scrollHeight;
   last = -1;
 }
 
@@ -228,7 +229,7 @@ function update() {
     else if ("method" in pn.el.dataset) methodFx(p);
   }
   themeFx(y);
-  const max = document.documentElement.scrollHeight - VH;
+  const max = docH - VH;   // hauteur mise en cache : la relire ici forcerait un recalcul complet à chaque image
   prog.style.setProperty("--sp", max > 0 ? (y / max).toFixed(4) : 0);
   topEl.classList.toggle("solid", y > 12);
   if (!menuOpen) topEl.classList.toggle("hide", y > 300 && y > lastY + 2);
