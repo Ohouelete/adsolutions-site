@@ -300,3 +300,13 @@ Le bloc 3 / 1 / 24 h / 8 a été supprimé, parce qu'il répétait ce que le sit
   4. le nom, l'entreprise (facultatif) et le moyen de répondre (téléphone ou e-mail).
 - Il n'y a plus de type imposé, d'options figées, de compteur de pages ni de « projet conseillé ». Le message envoyé reprend l'idée telle quelle, puis les précisions données.
 - Le formulaire du bas (`.ecrire`) propose « Je ne sais pas encore » par défaut. Dans ce cas, aucune ligne « Projet » n'est ajoutée au message.
+
+## Version téléphone (refonte)
+
+- Plus aucun défilement horizontal : les sections coupent tout dépassement (`overflow-x: clip`), et les lignes de Services ne glissent plus de côté sur mobile. Vérifié à 320 et 390 px de large sur toutes les pages.
+- Manifeste, Réalisations et Comment ça se passe ne sont plus épinglés sur téléphone :
+  - les réalisations s'empilent en cartes entières ;
+  - la méthode devient une frise verticale avec les 4 descriptions.
+- « Vous faites quoi ? » : les activités sont rangées sur deux colonnes au lieu d'une bande à faire glisser. Le texte des boutons passe à la ligne au lieu d'être coupé.
+- En-tête des pages : le titre vient d'abord, l'illustration ensuite.
+- Titres ajustés à la largeur de l'écran. Les étiquettes flottantes de l'équipe sont masquées. L'étiquette de la recherche Google est repositionnée.

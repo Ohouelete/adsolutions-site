@@ -132,7 +132,8 @@ function measure() {
   $$("[data-view]").forEach((el) => views.push({ el, ...box(el), p: -1 }));
   $$("[data-pin]").forEach((el) => { const st = $(".stage", el); pins.push({ el, ...box(el), sh: st.offsetHeight, p: -1 }); });
   $$("[data-bg]").forEach((el) => {
-    const b = box(el), sh = +el.dataset.tshift || 0;
+    const stg = $(".stage", el), pinned = stg && getComputedStyle(stg).position === "sticky";
+    const b = box(el), sh = pinned ? +el.dataset.tshift || 0 : 0;
     if (sh) b.top += sh * (b.h - VH) + VH * 0.5;   // la couleur bascule quand le cercle a couvert l'écran
     themes.push({ el, ...b });
   });

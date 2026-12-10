@@ -1839,3 +1839,101 @@ html[data-mono] .sec-tabs button[aria-selected="true"] span { color: #F2F2F0; }
 .dv-body { min-height: 0; flex: 1 1 auto; }
 @media (max-width: 600px) { .dv-two { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .dv-sub { display: none; } .dv-head { padding-top: 18px; padding-bottom: 8px; } .dv-head h2 { font-size: 24px; } .dv-foot { flex-direction: row; padding-top: 12px; padding-bottom: 14px; } .dv-foot .btn-line { display: none; } .devis { max-height: calc(100svh - 12px); } .dv { max-height: calc(100svh - 14px); } }
+
+/* =====================================================================
+   MOBILE : refonte de la version téléphone
+   ===================================================================== */
+/* Rien ne doit jamais dépasser sur le côté */
+main, main > section, .foot, .phero, .ahero { overflow-x: clip; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+img, svg, video { max-width: 100%; }
+
+@media (max-width: 760px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .h2 { font-size: clamp(32px, 9vw, 42px); line-height: 1.06; }
+  .kicker { font-size: 11px; }
+
+  /* Services : lignes posées, sans glissement latéral */
+  .row-t, .row-d { transform: none !important; opacity: 1 !important; }
+  .row::before { transform: none; }
+  .row { padding: 22px 0; gap: 6px 14px; }
+  .row-t { font-size: 26px; }
+  .row:hover .row-t { translate: none; }
+
+  /* Manifeste : plus d'épinglage, le bloc s'affiche directement */
+  .manif.pin { height: auto; }
+  .manif.pin > .stage { position: relative; height: auto; overflow: visible; padding: 90px 0 80px; }
+  .manif .stage::before { clip-path: none; }
+  .manif .words-up .w > span { transform: none; }
+  .manif-p { opacity: 1; translate: none; }
+  .manif .tags span { --a: 1; }
+  .manif .sketch rect:not(.fillin), .manif .sketch path { stroke-dashoffset: 0; }
+  .manif .sketch .fillin, .manif .sketch .f2 { opacity: .95; transform: none; }
+  .manif .h2 { font-size: clamp(38px, 11vw, 48px); }
+  .manif-p { font-size: 18px; }
+  .bands { padding: 40px 0 50px; }
+  .band { font-size: clamp(44px, 14vw, 64px); }
+
+  /* Réalisations : une colonne, cartes entières, aucun défilement de côté */
+  .works.pin { height: auto; }
+  .works.pin > .stage { position: relative; height: auto; overflow: visible; padding: 100px 0 90px; gap: 34px; }
+  .works .track { transform: none !important; width: auto; flex-direction: column; gap: 34px; padding: 0 20px; }
+  .works-n, .works-ghost { display: none; }
+  .work { --h: auto; width: 100%; height: auto; grid-template-rows: auto auto auto; row-gap: 0; }
+  .work-img { aspect-ratio: 4 / 3.2; }
+  .work-img img { clip-path: none !important; transform: rotate(-2deg) !important; width: 84%; right: -4%; top: 24%; }
+  .work-t { font-size: 40px; }
+  .work-info { padding: 14px 16px; }
+  .work-d { padding-top: 14px; font-size: 15.5px; }
+  .work-you { width: 100%; padding: 34px 24px; }
+  .work-you b { font-size: 38px; }
+
+  /* Vous faites quoi ? : les activités sur deux colonnes, sans glissement */
+  .sec-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-right: 0; overflow: visible; padding-bottom: 0; }
+  .sec-tabs button { flex: initial; padding: 11px 10px; font-size: 10.5px; letter-spacing: .05em; gap: 8px; line-height: 1.25; text-align: left; white-space: normal; min-width: 0; }
+  .sec-tabs button span { font-size: 17px; flex: none; }
+  .sec-cta .btn-fill, .sec-cta a, .sec-cta button { white-space: normal; text-align: center; line-height: 1.4; padding: 16px 18px; }
+
+  /* Boutons : jamais de texte coupé */
+  .btn-fill, .btn-out, .btn-line { white-space: normal; text-align: center; }
+
+  /* Contact final */
+  .ct-t { font-size: clamp(40px, 13.5vw, 58px); }
+  .contact-in > div:has(> .btn-fill), .ct-btns { flex-wrap: wrap; justify-content: center; }
+
+  /* Rythme vertical plus serré */
+  .hub, .inclus, .guides-s, .faq-s, .ecrire, .svcs, .offres { padding-top: 90px; padding-bottom: 90px; }
+}
+@media (max-width: 760px) {
+  .manif .words-lit .w, .figs .words-lit .w { opacity: 1; }
+  .serp-tag { top: auto; bottom: -16px; right: 10px; rotate: -3deg; font-size: 10px; }
+  .work-img img { width: 72%; top: 16%; right: -3%; }
+  .work-t { font-size: 34px; bottom: 6%; }
+}
+@media (max-width: 860px) {
+  /* En-tête des pages : le titre d'abord, l'illustration ensuite */
+  .phero { padding-top: 104px; padding-bottom: 60px; }
+  .ph-art { order: 2; width: min(330px, 84vw); margin: 34px auto 0; }
+  .ph-in { order: 1; }
+  .ph-in > .ph-t { font-size: clamp(40px, 11vw, 56px); max-width: none; }
+}
+@media (max-width: 760px) {
+  .team .floaters { display: none; }
+  .ft-dv, .hc-go, .bc-go { white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  /* Comment ça se passe : les 4 étapes visibles d'un coup, en frise verticale */
+  .method.pin { height: auto; }
+  .method.pin > .stage { position: relative; height: auto; overflow: visible; padding: 90px 0 80px; }
+  .method .steps { border-top: 0; counter-reset: st; }
+  .method .steps li, .method .steps li + li { opacity: 1; background: none; position: relative; padding: 0 0 34px 54px; border: 0; }
+  .method .steps li::before { content: ""; position: absolute; left: 19px; top: 44px; bottom: 6px; width: 1.5px; background: linear-gradient(var(--c), transparent); }
+  .method .steps li:last-child::before { display: none; }
+  .method .steps li::after { display: none; }
+  .method .steps li:not(.now) p, .method .steps li:not(.now) .lv { display: block; }
+  .method .st-h { position: absolute; left: 0; top: 0; width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--c); border-radius: 50%; }
+  .method .st-h b { font-size: 19px; }
+  .method .st-h > :not(b) { display: none; }
+  .method .steps strong { margin-top: 6px; font-size: 24px; }
+  .method .steps p { font-size: 15.5px; }
+}
