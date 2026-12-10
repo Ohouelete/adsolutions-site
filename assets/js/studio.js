@@ -7,7 +7,7 @@ const CONFIG = {
   email: "contact@adsolutions.bj",
   accent: "#F26B1D",            // couleur d'accent du site (une des 12 de la palette)
   style: "studio",              // "studio" ou "ktui"
-  accentPicker: false,           // réglage provisoire pour essayer les couleurs : mettre false avant la mise en ligne
+  accentPicker: true,            // réglage provisoire pour essayer les couleurs : mettre false avant la mise en ligne
 };
 
 const $ = (s, r = document) => r.querySelector(s);

@@ -1937,3 +1937,35 @@ img, svg, video { max-width: 100%; }
   .method .steps strong { margin-top: 6px; font-size: 24px; }
   .method .steps p { font-size: 15.5px; }
 }
+
+/* =====================================================================
+   Noir absolu + brouillard
+   ===================================================================== */
+:root { --bg: #000; }
+.menu { background: #000; }
+.team .values { background: #000; }
+html.js .allumage { background: #000; }
+.devis { background: #050506; border-color: #222226; }
+.dv-f input, .dv-f textarea { background: #0B0B0C; border-color: #26262A; }
+.dv-foot { border-top-color: #1C1C1F; }
+.pane, .work-info { background: #0A0A0B; }
+.term { background: #070708; }
+
+/* Le brouillard : des nappes de lumière qui dérivent lentement sur le noir */
+body::before {
+  content: ""; position: fixed; inset: -25%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease;
+  background:
+    radial-gradient(38% 32% at 22% 28%, color-mix(in srgb, var(--acc) 13%, transparent), transparent 72%),
+    radial-gradient(42% 36% at 78% 72%, color-mix(in srgb, var(--acc-d, var(--acc)) 10%, transparent), transparent 72%),
+    radial-gradient(55% 45% at 50% 50%, rgba(255, 255, 255, .045), transparent 70%);
+  filter: blur(30px);
+  animation: fogDrift 38s ease-in-out infinite alternate;
+}
+html[data-ink="light"]:not([data-onacc]) body::before { opacity: 1; }
+@keyframes fogDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, -4%, 0) scale(1.08); }
+  100% { transform: translate3d(-5%, 5%, 0) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+html[data-ink="light"]:not([data-onacc]) body::after { opacity: .03; }
